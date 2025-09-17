@@ -1,0 +1,36 @@
+<!DOCTYPE HTML>
+<html lang="en">
+	<head>
+		<title>Curves Demo</title>
+	</head>
+	<body>
+		<script src="curves.min.js"></script>
+		<script>
+			// Create a canvas and add to dom
+			let canvas = document.createElement('canvas');
+			let context = canvas.getContext('2d');
+			canvas.width = 1024;
+			canvas.height = 752;
+			document.body.appendChild(canvas);
+
+			// load a sample image
+			let img = new Image();
+
+			img.onload = function() {
+				// draw image on canvas
+				context.clearRect( 0, 0, canvas.width, canvas.height );
+				context.drawImage( img, 0, 0 );
+				
+				// create curve
+				let curve = new Curve(canvas);
+				
+				// bump midtones and posterize
+				curve.midtones({ amount: 32 }).posterize({ amount: 4 }).render();
+			};
+
+			// trigger load
+			img.crossOrigin = 'anonymous';
+			img.src = 'https://pixlcore.com/software/pixl-curves/sample.webp';
+		</script>
+	</body>
+</html>

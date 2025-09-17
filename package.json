@@ -1,0 +1,31 @@
+{
+	"name": "pixl-curves",
+	"version": "1.0.0",
+	"description": "Apply Photoshop-style curves using HTML5 Canvas.",
+	"author": "Joseph Huckaby <jhuckaby@gmail.com>",
+	"homepage": "https://github.com/jhuckaby/pixl-curves",
+	"license": "MIT",
+	"main": "curves.js",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/jhuckaby/pixl-curves"
+	},
+	"bugs": {
+		"url": "https://github.com/jhuckaby/pixl-curves/issues"
+	},
+	"keywords": [
+		"curves",
+		"photoshop",
+		"canvas",
+	"html5"
+	],
+	"devDependencies": {
+		"uglify-js": "^3.14.2",
+		"jsdoc-to-markdown": "^8.0.1"
+	},
+	"scripts": {
+		"build": "node build.js",
+		"docs": "jsdoc2md curves.js > docs/API.md"
+	},
+	"types": "curves.d.ts"
+}
